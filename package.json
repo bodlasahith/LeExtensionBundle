@@ -1,22 +1,29 @@
 {
-	"name": "leextension-bundle",
-	"displayName": "LeExtension Bundle",
-	"repository": {
+  "name": "leextension-bundle",
+  "displayName": "LeExtension Bundle",
+  "repository": {
     "type": "git",
-    "url": "https://github.com/bodlasahith/leextensionbundle.git"
+    "url": "https://github.com/bodlasahith/LeExtensionBundle.git"
   },
-	"description": "A VS Code extension pack bundling LeExtension and LeExtensionTheme.",
-	"version": "1.0.0",
-	"publisher": "SahithBodla",
-	"engines": {
-		"vscode": ">=1.70.0"
-	},
-	"categories": [
-		"Extension Packs"
-	],
-	"extensionPack": [
-		"bodlasahith.leextension",
-		"bodlasahith.leextensiontheme"
-	],
-	"license": "MIT"
+  "description": "LeExtension + LeExtensionTheme in one install: an 8-bit LeBron sprite buddy and six team color themes.",
+  "version": "1.0.1",
+  "publisher": "SahithBodla",
+  "engines": {
+    "vscode": ">=1.70.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "extensionPack": [
+    "SahithBodla.leextension",
+    "SahithBodla.leextensiontheme"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "extension pack",
+    "theme",
+    "pixel art",
+    "basketball"
+  ],
+  "icon": "images/icon.png"
 }

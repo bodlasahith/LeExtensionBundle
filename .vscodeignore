@@ -1,0 +1,7 @@
+# An extension pack ships only its manifest, README, LICENSE and icon.
+# The submodules are separate extensions installed by ID.
+LeExtension/**
+LeExtensionTheme/**
+*.vsix
+.gitmodules
+.git*

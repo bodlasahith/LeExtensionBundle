@@ -1,27 +1,39 @@
 # LeExtension Bundle
 
-## Features
+**One install for an 8-bit LeBron sprite buddy that reacts to your shortcuts, plus six VS Code color themes in Lakers, Cavaliers and Heat colors.**
 
-- Installs both LeExtension and LeExtensionTheme with a single click
-- Provides a seamless experience with custom features and matching themes
+![LeExtension sprite animation](https://raw.githubusercontent.com/bodlasahith/LeExtension/main/images/preview.gif)
 
-## Installation
+## What's inside
 
-1. Install this extension pack from the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=SahithBodla.leextension-bundle).
-2. Both LeExtension and LeExtensionTheme will be installed automatically.
+| Extension | What it does |
+| --- | --- |
+| [LeExtension](https://github.com/bodlasahith/LeExtension) | Run **LeExtension: Show Sprite** and a pixel-art LeBron opens beside your editor. Copy, paste, cut, undo, redo, open file and the terminal toggle keep working as usual and also make him dribble, shoot and celebrate. |
+| [LeExtensionTheme](https://github.com/bodlasahith/LeExtensionTheme) | Lakers, Cavaliers and Heat themes, each in a dark and a light variant. |
 
-## Included Extensions
+## Install
 
-  [LeExtension on GitHub](https://github.com/bodlasahith/LeExtension)
-  [LeExtensionTheme on GitHub](https://github.com/bodlasahith/LeExtensionTheme)
+Search for **LeExtension Bundle** in the Extensions view, or install it from the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=SahithBodla.leextension-bundle). VS Code installs both extensions; you can uninstall either one on its own.
 
-## Usage
+Then:
+- **Sprite:** Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → **LeExtension: Show Sprite**.
+- **Theme:** `Ctrl+K Ctrl+T` (or **Preferences: Color Theme**) → pick a team.
 
-After installing the pack, explore the features of LeExtension and switch between the included color themes via the Command Palette (`Ctrl+K Ctrl+T`).
+## What's technically interesting
 
-## Contributing
+- The sprite is a webview canvas playing frames from sprite-sheet grids; frame size is derived from each sheet's real dimensions.
+- Shortcuts are rebound to small commands that run the built-in VS Code action first, then message the webview. Clipboard and undo/redo bindings only apply in the text editor, so terminals and search boxes are untouched.
+- This repo is an extension pack: its `package.json` lists the two extensions by Marketplace ID, and the `LeExtension/` and `LeExtensionTheme/` folders are git submodules for development only (excluded from the packaged `.vsix`).
 
-Contributions are welcome! Please open issues or pull requests on the [GitHub repository](https://github.com/bodlasahith/LeExtensionBundle).
+## Develop
+
+```bash
+git clone --recurse-submodules https://github.com/bodlasahith/LeExtensionBundle.git
+cd LeExtensionBundle
+npx @vscode/vsce package   # builds leextension-bundle-<version>.vsix
+```
+
+Publish the two included extensions first; the pack only references them by ID (`SahithBodla.leextension`, `SahithBodla.leextensiontheme`).
 
 ## License
 
